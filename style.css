@@ -1,0 +1,327 @@
+/* Root CSS Variables for consistent theming */
+:root {
+  --dark-purple: #321325ff;
+  --tyrian-purple: #5f0f40ff;
+  --carmine: #9a031eff;
+  --caramel: #cb793aff;
+  --mustard: #fcdc4dff;
+}
+
+/* Body Styling: Full viewport, centered flex container with animated background */
+body {
+  font-family: "Inter", sans-serif; /* Using Inter font as per instructions */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow-y: hidden;
+  overflow-x: hidden;
+
+  /*   
+  background: linear-gradient(
+      270deg,
+      var(--carmine),
+      var(--dark-purple),
+      var(--tyrian-purple),
+      var(--caramel),
+      var(--mustard)
+  );
+  background-size: 300% 300%;
+  animation: backgroundAnimation 25s ease infinite; /* Renamed animation for clarity */
+  /* overflow-x: hidden; Prevent horizontal scrollbar */
+  background-color: #2a2a27;
+}
+
+/* Background Animation Keyframes */
+/* @keyframes backgroundAnimation {
+  0%{background-position:0% 43%}
+  50%{background-position:100% 58%}
+  100%{background-position:0% 43%}
+} */
+
+/* H1 "be" styling: Centered within the circular clock, with neon text effect */
+h1 {
+  font-family: sans-serif;
+  text-transform: uppercase;
+  font-size: 6em; /* Large font size for heading */
+  letter-spacing: 4px; /* Space between letters */
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #000,
+    #fff,
+    #000
+  ); /* Gradient for text animation */
+  background-repeat: no-repeat;
+  background-size: 80%;
+  animation: textAnimate 5s linear infinite; /* Renamed animation for clarity */
+  -webkit-background-clip: text; /* Ensures only the text is clipped */
+  -webkit-text-fill-color: rgba(
+    255,
+    255,
+    255,
+    0
+  ); /* Transparent fill for text */
+  text-align: center; /* Center the text */
+
+  /* Positioning H1 inside the circular clock */
+  position: absolute; /* Position absolutely within its parent .clock */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Center it precisely */
+  z-index: 10; /* Ensure it's above clock hands */
+  white-space: nowrap; /* Prevent "be" from wrapping */
+  margin: 0; /* Remove any default margins that might affect centering */
+}
+
+/* Text Animation Keyframes */
+@keyframes textAnimate {
+  0% {
+    background-position: -500%;
+  }
+  100% {
+    background-position: 500%;
+  }
+}
+
+/* Main content container: Flex column to stack elements, limited max-width */
+.container {
+  display: flex;
+  flex-direction: column; /* Stack items vertically by default */
+  align-items: center; /* Center items horizontally within the container */
+  justify-content: center; /* Center items vertically if container has fixed height */
+  gap: 20px; /* Space between elements */
+  width: 100%; /* Take full width */
+  max-width: 900px; /* Limit max width for larger screens */
+  padding: 20px;
+  box-sizing: border-box; /* Include padding in width calculation */
+  position: relative; /* For positioning children if needed, but primarily for flow */
+  z-index: 1; /* Ensure it's above background */
+}
+
+/* Draggable Clock Group Container: Holds analog clock (with "be") and digital clock */
+#draggable-clock-group {
+  position: absolute; /* Absolute position within .container for dragging */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Initial centering */
+  display: flex;
+  flex-direction: column; /* Stack circular clock and digital clock vertically */
+  align-items: center; /* Center items within this group */
+  gap: 10px; /* Space between circular clock and digital clock */
+  cursor: grab; /* Indicate draggable */
+  z-index: 50; /* Ensure it's above other flowing content */
+}
+
+#draggable-clock-group.dragging {
+  cursor: grabbing;
+}
+
+/* Digital Clock Styling */
+
+#Dclock {
+  font-size: 3em;
+  color: white;
+  margin-top: 0; /* Managed by gap in parent */
+  margin-bottom: 0; /* Managed by gap in parent */
+  text-align: center; /* Center digital clock text */
+  display: none; /* Ensure it's a block element by default */
+
+  /* NEW: Font styles for Bitcount Prop Single */
+  font-family: "Bitcount Prop Single", system-ui, sans-serif; /* Add fallback fonts */
+  font-optical-sizing: auto;
+  font-weight: 400; /* Replace <weight> with a specific weight like 400, 700, etc. */
+  font-style: normal;
+  font-variation-settings: "slnt" 0, "CRSV" 0.5, "ELSH" 0, "ELXP" 0;
+}
+
+/* Circular Analog Clock Styling */
+.clock {
+  display: none;
+  width: 220px; /* Base size for desktop */
+  height: 220px; /* Base size for desktop */
+  border: 10px solid #2f2d2d00;
+  border-radius: 50%;
+  position: relative; /* Crucial for absolute positioning of hands and h1 */
+  box-shadow: 0 0 20px rgba(25, 24, 24, 0.5);
+  background: radial-gradient(circle, #0101000d, #f7ec1100);
+  justify-content: center; /* Used for centering hands if they were not absolute */
+  align-items: center; /* Used for centering hands if they were not absolute */
+}
+
+/* Clock Hands Styling */
+.hand {
+  position: absolute;
+  background-color: #f6f2f2;
+  transform-origin: bottom; /* Rotate from the bottom of the hand */
+  left: 50%;
+  transform: translateX(-50%); /* Center the hand horizontally */
+}
+
+#hour-hand {
+  width: 8px;
+  height: 35%; /* Height relative to clock's height */
+  top: 15%; /* Position from top, adjusted for height */
+  border-radius: 50px;
+  /* border-radius: 50px 50px 0 0; */ /* round edge on outer end only*/
+}
+
+#minute-hand {
+  width: 4px;
+  height: 41%;
+  top: 9%;
+  background-color: rgb(90, 228, 97);
+  border-radius: 50px;
+  /* border-radius: 50px 50px 0 0; */ /*round edge on outer end only*/
+}
+
+#second-hand {
+  width: 1px;
+  height: 47%;
+  top: 3%;
+  background-color: red;
+}
+
+/* Country Selection Dropdown */
+#countrySelect {
+  position: fixed; /* Fixed for corner positioning on larger screens */
+  background-color: rgba(7, 16, 16, 0.775);
+  top: 20px; /* Adjusted */
+  right: 150px; /* Positioned to the left of settings icon on desktop */
+  z-index: 500; /* Ensure it's above main content but below settings */
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+/* Media Queries for Responsiveness */
+
+/* Small screens (e.g., mobile portrait, up to 768px) */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 3em; /* Smaller heading */
+    letter-spacing: 2px;
+  }
+
+  .container {
+    padding: 10px;
+    gap: 15px;
+  }
+
+  /* Draggable group becomes part of the flow */
+  #draggable-clock-group {
+    position: relative; /* Revert to relative for flow */
+    top: auto;
+    left: auto;
+    transform: none; /* Remove centering transform */
+    margin: 15px auto; /* Center it in flow */
+    order: 2; /* Order for stacking: after weather */
+  }
+
+  .clock {
+    width: 180px; /* Smaller clock */
+    height: 180px;
+  }
+
+  #Dclock {
+    font-size: 2em; /* Smaller digital clock */
+  }
+
+  #countrySelect {
+    position: relative; /* Change to relative for flow */
+    top: auto; /* Reset fixed positioning */
+    right: auto; /* Reset fixed positioning */
+    width: 90%; /* Take up more width */
+    max-width: 300px; /* Max width for dropdown */
+    margin: 10px auto; /* Center it */
+    order: 5; /* Order for stacking: Country Select last */
+  }
+
+  /* Define order of elements within the .container for small screens */
+  /* This ensures Weather, Clock Group, Country Select stack correctly */
+  .container > #weather-container {
+    order: 1;
+  }
+  .container > #draggable-clock-group {
+    order: 2;
+  }
+  .container > #countrySelect {
+    order: 3;
+  }
+}
+
+/* Medium screens (e.g., tablets, 769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  h1 {
+    font-size: 5em;
+  }
+
+  .clock {
+    width: 250px;
+    height: 250px;
+  }
+
+  #Dclock {
+    font-size: 2.5em;
+  }
+
+  /* Draggable group reverts to absolute for medium screens */
+  #draggable-clock-group {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    order: unset; /* Reset order to default HTML flow */
+  }
+
+  #countrySelect {
+    position: fixed;
+    top: 20px;
+    right: 120px; /* Adjusted for spacing */
+  }
+}
+
+/* Large screens (desktop, 1025px and up) */
+@media (min-width: 1025px) {
+  h1 {
+    font-size: 6em;
+  }
+
+  .clock {
+    width: 320px; /* Larger clock for desktop */
+    height: 320px;
+  }
+
+  #Dclock {
+    font-size: 3em;
+  }
+
+  /* Draggable group reverts to absolute for large screens */
+  #draggable-clock-group {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    order: unset; /* Reset order to default HTML flow */
+  }
+
+  #countrySelect {
+    position: fixed;
+    top: 25px;
+    right: 150px; /* Positioned to the left of settings icon */
+  }
+
+  /* Reset order for large screens */
+  /* .container > #weather-container { order: unset; } */
+  .container > #draggable-clock-group {
+    order: unset;
+  }
+  .container > #countrySelect {
+    order: unset;
+  }
+}

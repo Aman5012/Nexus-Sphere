@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Tab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@400;700&display=swap" rel="stylesheet"> 
+    <!-- This is a generic Google Fonts example. Your actual link might be different. -->
+
+    <!-- Link to external CSS files -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="weather.css">
+    <link rel="stylesheet" href="setting.css">
+    <link rel="stylesheet" href="neon.css">
+  </head>
+  <body>
+    <!-- Settings Icon and Panel: Remain fixed/absolute relative to the viewport -->
+    <div id="settings-icon">
+      <!-- SVG for gear icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24px" height="24px">
+          <path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5A3.5 3.5 0 0 1 15.5 12A3.5 3.5 0 0 1 12 15.5zm7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-.97l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.07-.73-1.69-.99l-.37-2.65c-.06-.24-.27-.42-.52-.42h-4c-.25 0-.46.18-.52.42l-.37 2.65c-.62.26-1.17.6-1.69.99l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.12.22-.07.49.12.64l2.11 1.63c-.04.32-.07.64-.07.97c0 .33.03.66.07.97l-2.11 1.63c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.31.61.22l2.49-1c.52.39 1.07.73 1.69.99l.37 2.65c.06.24.27.42.52.42h4c.25 0 .46-.18.52-.42l.37-2.65c.62-.26 1.17-.6 1.69-.99l2.49 1c.22.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.63z"/>
+      </svg>
+  </div>
+
+  <div id="settings-panel">
+      <h3>Settings</h3>
+      <div>
+          <input type="checkbox" id="toggle-digital-clock">
+          <label for="toggle-digital-clock">Show Digital Clock</label>
+      </div>
+      <div>
+          <p>Clock Markings Color:</p>
+          <input type="radio" id="markings-white" name="markings-color" value="white" checked>
+          <label for="markings-white">White</label>
+          <input type="radio" id="markings-black" name="markings-color" value="black">
+          <label for="markings-black">Black</label>
+      </div>
+
+      <!-- Background Image Controls -->
+<div class="setting-group">
+  <p>Background Image:</p>
+  <input type="file" id="background-image-input" accept="image/*">
+  <button id="set-background-image-btn">Set as Wallpaper</button>
+  <button id="remove-background-image-btn">Remove Image</button>
+</div>
+
+      <button id="reset-clock-position-btn">Reset Clock Position</button>
+  </div>
+
+    <!-- Main content container: Uses Flexbox for responsive layout -->
+    <div class="container">
+      <!-- Weather Display Container -->
+      <div id="weather-container">
+        <h2>Weather</h2>
+        <div class="weather-search-bar">
+          <input type="text" id="city-search-input" placeholder="Enter city or district">
+          <button id="search-weather-btn">Search</button>
+          <div id="city-suggestions"></div>
+        </div>
+        <div id="weather-info">
+          <p><strong>City:</strong> <span id="weather-city">N/A</span></p>
+          <p><strong>Temperature:</strong> <span id="weather-temp">N/A</span></p>
+          <p><strong>Conditions:</strong> <span id="weather-conditions">N/A</span></p>
+          <p><strong>Humidity:</strong> <span id="weather-humidity">N/A</span></p>
+          <p><strong>Wind Speed:</strong> <span id="weather-wind-speed">N/A</span></p>
+        </div>
+        <button id="get-location-weather-btn">Get Current Location Weather</button>
+      </div>
+
+      <!-- Draggable Clock Group Container: Holds analog clock (with "be") and digital clock -->
+      <div id="draggable-clock-group">
+        <!-- Circular clock -->
+        <div class="clock">
+          <!-- H1 "be" is now inside the circular clock -->
+          <h1>be</h1> 
+          <div class="hand" id="hour-hand"></div>
+          <div class="hand" id="minute-hand"></div>
+          <div class="hand" id="second-hand"></div>
+        </div>
+
+        <!-- Digital clock: positioned below circular clock within the draggable group -->
+        <div id="Dclock">Clock</div>
+      </div>
+
+      <!-- Country Selection Dropdown -->
+      <select id="countrySelect">
+        <option value="" disabled>Select a country</option>
+      </select>
+    </div>
+
+    <!-- Link to JavaScript files -->
+    <script src="config.js"></script>
+    <script src="neon.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
